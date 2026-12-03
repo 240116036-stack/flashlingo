@@ -1,0 +1,6 @@
+{
+  "name": "flashlingo",
+  "version": "1.0.0",
+  "description": "FlashLingo - PED 379 Midterm 2 project",
+  "scripts": { "start": "node server.js" }
+}

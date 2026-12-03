@@ -1,0 +1,180 @@
+<!--
+Student Names: [Full names]
+Student IDs: [Student IDs]
+Course: PED 379 — Web Programming
+Section: [Section number]
+Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlashLingo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">FlashLingo</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#search">Search</a>
+      <a href="#deck">Deck</a>
+      <a href="#exam">Exam</a>
+      <a href="#create">Create</a>
+      <a href="#login" id="auth-link"><span id="auth-text">Log in</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section data-page="home">
+      <h1>Learn English words, one card at a time.</h1>
+      <p>Search any word, turn it into a flashcard, and track what you have learned. Ask the AI tutor on every page.</p>
+      <div class="cta" data-auth="guest">
+        <a class="btn" href="#register">Create account</a>
+        <a class="btn secondary" href="#login">Log in</a>
+      </div>
+      <div class="cta" data-auth="user" hidden>
+        <a class="btn" href="#search">Find a word</a>
+        <a class="btn secondary" href="#deck">Open my deck</a>
+      </div>
+      <ul class="tiles">
+        <li><a href="#search"><strong>Search</strong><span>Definitions and examples.</span></a></li>
+        <li><a href="#deck"><strong>My deck</strong><span>Flip cards and mark what you know.</span></a></li>
+        <li><a href="#create"><strong>Create</strong><span>Write your own card.</span></a></li>
+      </ul>
+    </section>
+
+    <section data-page="login" hidden>
+      <h2>Log in</h2>
+      <form id="login-form" novalidate>
+        <div class="field"><label for="login-email">Email</label><input id="login-email" type="text" autocomplete="email"><p class="error" id="login-email-error"></p></div>
+        <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password"><p class="error" id="login-password-error"></p></div>
+        <button type="submit">Log in</button>
+        <p class="error" id="login-msg" role="alert"></p>
+      </form>
+      <p>No account yet? <a href="#register">Create one</a></p>
+    </section>
+
+    <section data-page="register" hidden>
+      <h2>Create account</h2>
+      <form id="reg-form" novalidate>
+        <div class="field"><label for="reg-name">Name</label><input id="reg-name" type="text" autocomplete="name"><p class="error" id="reg-name-error"></p></div>
+        <div class="field"><label for="reg-email">Email</label><input id="reg-email" type="text" autocomplete="email"><p class="error" id="reg-email-error"></p></div>
+        <div class="field"><label for="reg-password">Password</label><input id="reg-password" type="password" autocomplete="new-password"><p class="error" id="reg-password-error"></p></div>
+        <div class="field"><label for="reg-confirm">Confirm password</label><input id="reg-confirm" type="password" autocomplete="new-password"><p class="error" id="reg-confirm-error"></p></div>
+        <button type="submit">Create account</button>
+      </form>
+      <p>Already registered? <a href="#login">Log in</a></p>
+    </section>
+
+    <section data-page="search" hidden>
+      <h2>Find a word</h2>
+      <form id="search-form" novalidate>
+        <label for="word-input">English word</label>
+        <div class="row">
+          <input id="word-input" type="text" autocomplete="off" placeholder="e.g. resilient">
+          <button type="submit">Search</button>
+        </div>
+        <p class="error" id="word-error" role="alert"></p>
+      </form>
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section data-page="deck" hidden>
+      <h2>My deck</h2>
+      <p id="progress" class="progress">Learned 0 of 0</p>
+      <div id="deck-empty" class="empty">
+        <h3>Your deck is empty.</h3>
+        <p>Search for a word or create a card.</p>
+        <a class="btn" href="#search">Find a word</a>
+      </div>
+      <ul id="cards" class="cards"></ul>
+      <div id="exam-cta" class="exam-cta" hidden>
+        <h3>Ready to test yourself?</h3>
+        <p>Practice your cards like flashcards and see how many you know.</p>
+        <a class="btn" href="#exam">Start exam</a>
+      </div>
+    </section>
+
+    <section data-page="exam" hidden>
+      <h2>Exam</h2>
+      <p id="exam-empty" class="status" hidden>Your deck is empty. <a href="#search">Search for a word</a> or <a href="#create">create a card</a> first.</p>
+      <div id="exam-play" hidden>
+        <div class="exam-top">
+          <span id="exam-count" class="progress"></span>
+          <button type="button" class="secondary" id="exam-shuffle">Shuffle</button>
+        </div>
+        <progress id="exam-bar" value="0" max="1">Progress</progress>
+        <button type="button" id="exam-card" class="exam-card" aria-label="Flip card">
+          <span class="exam-face exam-front" id="exam-front"></span>
+          <span class="exam-face exam-back" id="exam-back"></span>
+        </button>
+        <p class="status">Click the card to flip it, then choose your answer.</p>
+        <div class="exam-actions">
+          <button type="button" class="btn-orange" id="exam-dont">Don't know yet</button>
+          <button type="button" class="btn-green" id="exam-know">I know it</button>
+        </div>
+      </div>
+      <div id="exam-done" hidden>
+        <h3>Exam finished!</h3>
+        <p id="exam-score" class="status"></p>
+        <div class="cta">
+          <button type="button" id="exam-retry-missed">Study missed cards</button>
+          <button type="button" class="secondary" id="exam-restart">Restart all</button>
+          <a class="btn secondary" href="#deck">Back to deck</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-page="create" hidden>
+      <h2>Create a card</h2>
+      <form id="card-form" novalidate>
+        <div class="field"><label for="card-term">Term</label><input id="card-term" type="text"><p class="error" id="card-term-error"></p></div>
+        <div class="field"><label for="card-definition">Definition</label><textarea id="card-definition" rows="3"></textarea><p class="error" id="card-definition-error"></p></div>
+        <button type="submit">Save card</button>
+        <p class="success" id="form-success" role="status"></p>
+      </form>
+    </section>
+
+    <section data-page="settings" hidden>
+      <h2>Account</h2>
+      <p>Signed in as <strong id="account-name"></strong> (<span id="account-email"></span>)</p>
+      <h3>Your progress</h3>
+      <ul class="stats">
+        <li><strong id="stat-learned">0</strong><span>words learned</span></li>
+        <li><strong id="stat-deck">0</strong><span>words in deck</span></li>
+        <li><strong id="stat-level">A1</strong><span id="stat-level-name">Beginner</span></li>
+      </ul>
+      <p id="stat-next" class="status"></p>
+      <p class="status">The level is a rough estimate (A1 starts at about 500 words) based on how many words you have marked as learned.</p>
+      <p><button type="button" class="secondary" id="logout">Log out</button></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FlashLingo — PED 379 Midterm 2. Dictionary data: Free Dictionary API.</p>
+  </footer>
+
+  <button type="button" id="ai-open" class="ai-open">✨ Ask AI</button>
+  <aside id="ai-panel" class="ai-panel" aria-label="AI tutor" hidden>
+    <div class="ai-head"><strong>AI tutor (Gemini)</strong><button type="button" class="secondary" id="ai-close">Close</button></div>
+    <div class="chips">
+      <button type="button" class="secondary" data-prompt="Quiz me with 3 questions on the words in my deck.">Quiz my deck</button>
+      <button type="button" class="secondary" data-prompt="Explain what I can do on this page.">Help</button>
+    </div>
+    <form id="ai-form" novalidate>
+      <label for="ai-prompt">Your question</label>
+      <textarea id="ai-prompt" rows="3"></textarea>
+      <button type="submit">Ask</button>
+    </form>
+    <div id="ai-output" class="ai-output" aria-live="polite"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
