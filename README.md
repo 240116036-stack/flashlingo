@@ -76,7 +76,8 @@ The browser calls `fetch()` on our own server (`/api/define/<word>` and `/api/ai
 - Passwords are hashed with SHA-256 and stored in `localStorage`. **This is a demo only**; real apps need a backend with salted, slow password hashing.
 
 ## Design
-Canva design: [paste Canva link here]
+Canva design: https://canva.link/8zxzniz65enkkf6
+
 
 ## Group members and individual roles
 | Member | Student ID | Role | Main files / functions |
