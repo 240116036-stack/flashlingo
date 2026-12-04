@@ -1,8 +1,8 @@
 /*
-Student Names: [Full names]
-Student IDs: [Student IDs]
-Course: PED 379 — Web Programming
-Section: [Section number]
+Student Names: Zhomart Aida, Zharylkassym Assiya, Kanat Ayaulym
+Student IDs: 240116035, 240116062, 240116036
+Course: PED 379 - Web Programming
+Section: 02p
 Assignment: Midterm 2 Project
 */
 const PAGES = ["home", "login", "register", "search", "deck", "exam", "create", "settings"];
@@ -15,9 +15,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error(e); } },
 };
 
-let session = store.get("fl_session", null); // email of the logged-in user
+let session = store.get("fl_session", null); 
 let deck = [];
-let current = null; // word shown in search preview
+let current = null; 
 let page = "home";
 
 /* ---------- Validation helper ---------- */
@@ -147,7 +147,6 @@ async function searchWord(word) {
   setStatus("Loading…");
   $("result").hidden = true;
   try {
-    // The dictionary URL lives in .env; server.js forwards the request (see server.js)
     const response = await fetch("/api/define/" + encodeURIComponent(word));
     if (response.status === 503) { setStatus("Dictionary is not set up. Add DICTIONARY_API_URL to the .env file and restart the server.", true); return; }
     if (response.status === 404) {
@@ -353,7 +352,6 @@ $("exam-retry-missed").addEventListener("click", () => startExam(shuffle(exam.mi
 
 /* ---------- Gemini AI tutor (available on every page) ---------- */
 async function askGemini(prompt) {
-  // The key lives in .env on the server (server.js); the browser never sees it.
   const response = await fetch("/api/ai", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

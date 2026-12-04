@@ -1,16 +1,14 @@
 /*
-Student Names: [Full names]
-Student IDs: [Student IDs]
-Course: PED 379 — Web Programming
-Section: [Section number]
+Student Names: Zhomart Aida, Zharylkassym Assiya, Kanat Ayaulym
+Student IDs: 240116035, 240116062, 240116036
+Course: PED 379 - Web Programming
+Section: 02p
 Assignment: Midterm 2 Project
 */
-// Tiny dependency-free Node server: serves the app and keeps the Gemini key on the server (.env).
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-// Minimal .env loader (lines like KEY=value; lines starting with # are ignored)
 function loadEnv() {
   try {
     const text = fs.readFileSync(path.join(__dirname, ".env"), "utf8");
@@ -25,8 +23,7 @@ function loadEnv() {
 loadEnv();
 
 const PORT = process.env.PORT || 3000;
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"; // model names change often: verify in Google AI Studio docs
-// Only these files can be requested, so .env and other files are never exposed.
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"; 
 const FILES = { "/": "index.html", "/index.html": "index.html", "/styles.css": "styles.css", "/app.js": "app.js" };
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8" };
 

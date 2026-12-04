@@ -1,7 +1,10 @@
 # FlashLingo
 
-**Course:** PED 379 — Web Programming | **Assignment:** Midterm 2 Project
-**Group:** [Full names and IDs of all members] | **Section:** [Section number]
+**Course:** PED 379 - Web Programming 
+**Assignment:** Midterm 2 Project
+**Group:** Zhomart Aida (240116035), Zharylkassym Assiya (240116062), Kanat Ayaulym (240116036) 
+**Section:** 02p
+**Repository:** https://github.com/240116036-stack/flashlingo
 
 ## Project concept
 FlashLingo is a web app for students who learn English vocabulary. A user creates an account, searches any English word, saves it as a flashcard, tracks learned words, and practices the deck in an exam mode similar to Quizlet. An AI tutor (Gemini) can quiz the user on the saved words.
@@ -41,7 +44,11 @@ project-root/
 ## Setup instructions
 Requirements: Node.js 18 or newer.
 
-1. Clone the repository and open the project folder.
+1. Clone the repository and open the project folder:
+   ```
+   git clone https://github.com/240116036-stack/flashlingo.git
+   cd flashlingo
+   ```
 2. Copy `.env.example` to `.env`:
    ```
    cp .env.example .env
@@ -72,13 +79,20 @@ The browser calls `fetch()` on our own server (`/api/define/<word>` and `/api/ai
 Canva design: [paste Canva link here]
 
 ## Group members and individual roles
-| Member | Student ID | Role |
-|--------|-----------|------|
-| [Name 1] | [ID] | [e.g. Canva design, HTML/CSS] |
-| [Name 2] | [ID] | [e.g. validation, forms, accounts] |
-| [Name 3] | [ID] | [e.g. API integration, exam mode, README] |
+| Member | Student ID | Role | Main files / functions |
+|--------|-----------|------|------------------------|
+| Zhomart Aida | 240116035 | Canva design, HTML structure, CSS, responsive layout | `index.html`, `styles.css` |
+| Zharylkassym Assiya | 240116062 | Form validation, registration and login, navigation (router), create-card form | `validate()`, account forms, `route()`, card form in `app.js` |
+| Kanat Ayaulym | 240116036 | API integration, Node server, deck, exam mode, AI tutor, repository setup | `server.js`, `.env.example`, `searchWord()`, deck, exam and AI code in `app.js` |
 
-Individual contributions are verified by the GitHub commit history.
+## Individual contributions
+Each member is responsible for explaining and defending the parts listed above. Contributions are verified by the GitHub commit history.
+
+- **Zhomart Aida:** [describe what you did, e.g. created the Canva design, wrote the page layout and styles, tested the mobile view]
+- **Zharylkassym Assiya:** [describe what you did, e.g. wrote the validation rules, tested all forms with invalid input, checked page protection]
+- **Kanat Ayaulym:** [describe what you did, e.g. set up the repository and `.env`, connected the dictionary and Gemini APIs, tested search, deck and exam]
+
+> Note on version control: the first version of the project was uploaded to GitHub in one initial commit from one laptop. Later changes were committed by each member from their own GitHub account. [Edit this note so it matches exactly what your group did.]
 
 ## Live application
 Not deployed. The app requires `node server.js` because API settings are kept in `.env`.
@@ -96,9 +110,11 @@ AI tools used: **Claude (Anthropic)** [and GitHub Copilot, if used].
 | JavaScript | Wrote and revised validation, router, API calls, deck, exam mode and the AI tutor | [Reviewed, tested, can explain every function] |
 | Server and security | Wrote `server.js`, `.env` handling and `.gitignore` | [Reviewed and tested] |
 | Documentation | Drafted README.md and AGENTS.md | [Edited and completed] |
+| Git and GitHub | Explained how to create the repository, commit and push | [Created the repository and pushed the code] |
 
 All members reviewed, tested and can explain and modify every part of the code.
 
 ## Known limitations
 - Accounts and decks are stored in the browser (`localStorage`) and are not synced between devices.
 - Login and registration need a secure context (https or localhost) because they use `crypto.subtle`.
+- The AI tutor depends on the Gemini service and may show an error (for example HTTP 503) when the service is busy.
