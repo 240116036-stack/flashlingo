@@ -1,3 +1,11 @@
+/*
+Student Names: Zhomart Aida, Zharylkassym Assiya, Kanat Ayaulym
+Student IDs: 240116035, 240116062, 240116036
+Course: PED 379 - Web Programming
+Section: 02p
+Assignment: Midterm 2 Project
+*/
+
 # AGENTS.md — Instructions for AI assistants
 
 This file tells any AI assistant (Claude, GitHub Copilot, etc.) how to help on the FlashLingo project for PED 379 Midterm 2.
