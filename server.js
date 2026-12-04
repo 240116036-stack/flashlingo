@@ -65,7 +65,7 @@ async function handleAI(req, res) {
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
     });
     if (!r.ok) {
-      console.error("Gemini error", r.status, (await r.text()).slice(0, 300)); // details stay in the server terminal
+      console.error("Gemini error", r.status, (await r.text()).slice(0, 300)); 
       return send(res, 502, { error: "Gemini " + r.status });
     }
     const data = await r.json();
